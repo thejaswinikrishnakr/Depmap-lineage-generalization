@@ -19,7 +19,7 @@ with `expr` (expression) and `expr+mut` (expression + damaging mutations) featur
 All feature selection, target selection, imputation, scaling and tuning are fitted inside
 each training split to avoid leakage.
 
-See `CLAUDE.md` for the full spec and `HANDOVER.md` for status and the task plan.
+
 
 ## Repository layout
 ```
