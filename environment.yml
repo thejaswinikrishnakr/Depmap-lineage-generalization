@@ -1,0 +1,30 @@
+# Conda environment for the DepMap lineage-generalization project.
+# Create on scratch (home quota is only 30 GB):
+#   module load anaconda3
+#   conda env create -f environment.yml -p ~/scratch/conda-envs/depmap
+#   conda activate ~/scratch/conda-envs/depmap
+#
+# PyTorch is installed from the official CUDA 12.1 wheel index. Those wheels also
+# run on CPU-only nodes, so the same env works on ice-cpu and ice-gpu partitions.
+name: depmap
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - scipy=1.13.1
+  - scikit-learn=1.5.1
+  - pyarrow=16.1.0
+  - pyyaml=6.0.1
+  - joblib=1.4.2
+  - matplotlib=3.9.1
+  - seaborn=0.13.2
+  - tqdm=4.66.4
+  - pytest=8.3.2
+  - ipykernel=6.29.5
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.3.1

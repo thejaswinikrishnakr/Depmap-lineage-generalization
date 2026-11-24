@@ -1,0 +1,40 @@
+# --- Project data / outputs (never commit data) ---
+data/
+results/predictions/
+*.parquet
+*.npy
+*.npz
+*.pt
+*.joblib
+slurm-*.out
+slurm/logs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Envs / editors / OS ---
+.venv/
+venv/
+env/
+.env
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json
+
+# --- Local Claude Code context (kept out of the repo) ---
+CLAUDE.md
+HANDOVER.md
