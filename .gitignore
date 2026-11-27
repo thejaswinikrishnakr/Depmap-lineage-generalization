@@ -41,3 +41,7 @@ HANDOVER.md
 
 # --- Personal scratch notebooks ---
 notebooks/scratch*
+
+# debug-config outputs
+results/*_debug.csv
+results/summary/*_debug_*.csv

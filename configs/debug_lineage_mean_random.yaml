@@ -1,0 +1,8 @@
+# Debug: quick end-to-end check (seed 0, 2 lineages, 50 targets)
+model: lineage_mean
+features: expr
+scheme: random
+seeds: [0]
+preprocess: {n_features: 500, n_targets: 50}
+eval_lineages: [Bowel, Skin]
+tag: debug
