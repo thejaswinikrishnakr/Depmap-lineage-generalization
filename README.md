@@ -38,15 +38,27 @@ notebooks/                   # exploration only
 Download from <https://depmap.org/portal/data_page/?tab=allData>, release **DepMap Public 26Q3**,
 into `data/raw/`. Four files are needed:
 
-| Content | File name (confirm against the release) |
+| Content | File name (DepMap Public 26Q3) |
 |---|---|
-| CRISPR gene effect (Chronos) |  `CRISPRGeneEffect.csv` |
-| Expression, protein-coding, log2(TPM+1) |  `OmicsExpressionProteinCodingGenesTPMLogp1.csv` |
-| Damaging somatic mutation matrix |  `OmicsSomaticMutationsMatrixDamaging.csv` |
+| CRISPR gene effect (Chronos) | `CRISPRGeneEffect.csv` |
+| Expression, protein-coding, log2(TPM+1) | `OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv` |
+| Damaging somatic mutation matrix | `OmicsSomaticMutationsMatrixDamaging.csv` |
 | Model metadata | `Model.csv` |
 
-File names change between releases. Record the real names here and in `src/data.py`
-once downloaded. `data/` is git-ignored: **never commit data.**
+The portal blocks scripted downloads with a verification page, so download these in a browser
+(see "Getting the files onto ICE" below).
+
+File names change between releases; keep this table and `src/data.py` in sync. `data/` is git-ignored: **never commit data.**
+
+### Getting the files onto ICE
+Either download on your laptop and copy over:
+```bash
+scp CRISPRGeneEffect.csv OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv \
+    OmicsSomaticMutationsMatrixDamaging.csv Model.csv \
+    <gt-username>@login-ice.pace.gatech.edu:~/scratch/Depmap-lineage-generalization/data/raw/
+```
+or start the download in a browser, copy the actual file link from the browser's download list,
+and run `wget -O data/raw/<name> "<link>"` on ICE (the links expire, so use them quickly).
 
 ## Environment setup on PACE ICE
 ```bash

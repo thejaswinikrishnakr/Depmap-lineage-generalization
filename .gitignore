@@ -38,3 +38,6 @@ env/
 # --- Local Claude Code context (kept out of the repo) ---
 CLAUDE.md
 HANDOVER.md
+
+# --- Personal scratch notebooks ---
+notebooks/scratch*
