@@ -1,0 +1,6 @@
+split,scheme,seed,fold,n_train,n_val,n_test,n_features,n_expr_features,n_mut_features,n_targets,preprocess_s,model_s
+random_seed2_0,random,2,0,878,155,259,5000,5000,0,1000,2.8,0.0
+random_seed2_1,random,2,1,878,155,259,5000,5000,0,1000,2.8,0.0
+random_seed2_2,random,2,2,879,155,258,5000,5000,0,1000,2.8,0.0
+random_seed2_3,random,2,3,879,155,258,5000,5000,0,1000,2.8,0.0
+random_seed2_4,random,2,4,879,155,258,5000,5000,0,1000,2.8,0.0

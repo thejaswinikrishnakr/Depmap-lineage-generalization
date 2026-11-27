@@ -1,0 +1,21 @@
+split,scheme,seed,fold,n_train,n_val,n_test,n_features,n_expr_features,n_mut_features,n_targets,preprocess_s,model_s
+lolo_seed1_Biliary_Tract,lolo,1,Biliary Tract,1068,188,36,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Bladder-Urinary_Tract,lolo,1,Bladder/Urinary Tract,1069,189,34,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Bone,lolo,1,Bone,1057,186,49,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Bowel,lolo,1,Bowel,1029,182,81,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Breast,lolo,1,Breast,1043,184,65,5000,5000,0,1000,2.9,0.0
+lolo_seed1_CNS-Brain,lolo,1,CNS/Brain,991,175,126,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Esophagus-Stomach,lolo,1,Esophagus/Stomach,1023,180,89,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Head_and_Neck,lolo,1,Head and Neck,1045,184,63,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Kidney,lolo,1,Kidney,1071,189,32,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Liver,lolo,1,Liver,1077,190,25,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Lung,lolo,1,Lung,994,175,123,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Lymphoid,lolo,1,Lymphoid,1017,179,96,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Myeloid,lolo,1,Myeloid,1062,187,43,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Ovary-Fallopian_Tube,lolo,1,Ovary/Fallopian Tube,1048,185,59,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Pancreas,lolo,1,Pancreas,1040,183,69,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Peripheral_Nervous_System,lolo,1,Peripheral Nervous System,1064,188,40,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Pleura,lolo,1,Pleura,1080,191,21,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Skin,lolo,1,Skin,1035,183,74,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Soft_Tissue,lolo,1,Soft Tissue,1057,186,49,5000,5000,0,1000,2.9,0.0
+lolo_seed1_Uterus,lolo,1,Uterus,1066,188,38,5000,5000,0,1000,2.9,0.0

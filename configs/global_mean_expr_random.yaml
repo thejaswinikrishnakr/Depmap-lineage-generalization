@@ -1,0 +1,5 @@
+# Baseline: global_mean (features do not affect a mean baseline; targets are the same as for expr)
+model: global_mean
+features: expr
+scheme: random
+seeds: [0, 1, 2]
