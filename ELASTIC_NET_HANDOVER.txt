@@ -1,0 +1,50 @@
+Elastic Net to MLP handover
+
+The full Elastic Net experiment uses 5,000 expression features and 1,000 targets
+with both expr and expr+mut. Use this configuration for the MLP comparison.
+The earlier pilot/formal run used 500 features and 50 targets.
+
+Shared setup
+- Reuse data/processed and splits.json. Check input hashes against the Elastic Net
+  experiment_manifest.json.
+- Use seeds 0, 1, 2, five Random folds and all 20 LOLO folds per seed.
+- Use Preprocessor with n_features=5000, n_targets=1000 and use_mutations=False/True.
+  Keep the other defaults. Fit on split.train and transform validation/test rows.
+- Tune the MLP on validation loss with observed-label masking. Record architecture,
+  hyperparameters, early stopping and seeds.
+
+Prediction format
+Save one row per observed test label:
+  ModelID,lineage,gene,y,pred,seed,split
+
+Within each model/scheme/feature setting, (seed, ModelID, gene) must be unique.
+Keep the original gene and lineage names. Per-fold metadata in the Elastic Net
+outputs contains the feature names, target names and sample IDs for alignment.
+
+Comparison
+Use src.compare_experiments.compare_predictions for paired Random/LOLO analysis.
+For MLP versus Elastic Net, align observed keys, labels and split provenance.
+Compute gene metrics within lineage, average genes, then average lineages equally
+within each seed. Report the three-seed mean and SD, paired coverage and counts.
+Pearson uses genes where both correlations are defined; MSE uses all paired genes.
+Compare mean baselines by MSE.
+
+Suggested results table
+Rows: Global Mean, Lineage Mean (Random only), Elastic Net expr, Elastic Net
+expr+mut, MLP expr and MLP expr+mut.
+Columns: paired Random/LOLO Pearson and MSE, LOLO-Random differences, mutation
+increments, r>0.4 proportions and coverage.
+
+Use RESULTS_zh.txt, paired_* tables and figures/ from the full Elastic Net run.
+Report the evaluated population for each comparison, since target intersections
+can differ between comparisons.
+
+Points for the discussion
+- Seed SD measures split variation; Random and LOLO have different training sizes.
+- The mutation matrix contains damaging variants, with limited hotspot coverage.
+  KRAS has one positive line and BRAF has 14 among the aligned samples.
+- Treat transferable/degraded gene rankings and KRAS/BRAF cases as exploratory.
+
+The Elastic Net work includes CPU/GPU fitting, numerical checks, paired analysis,
+mutation ablation and result figures. MLP training and the combined model comparison
+are the next tasks.
