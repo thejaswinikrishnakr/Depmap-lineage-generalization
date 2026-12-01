@@ -1,0 +1,36 @@
+features: expr
+seeds:
+- 0
+- 1
+- 2
+preprocess:
+  n_features: 500
+  n_targets: 50
+eval_lineages:
+- Biliary Tract
+- Bladder/Urinary Tract
+- Bone
+- Bowel
+- Breast
+- CNS/Brain
+- Esophagus/Stomach
+- Head and Neck
+- Kidney
+- Liver
+- Lung
+- Lymphoid
+- Myeloid
+- Ovary/Fallopian Tube
+- Pancreas
+- Peripheral Nervous System
+- Pleura
+- Skin
+- Soft Tissue
+- Uterus
+tag: formal
+processed: data/processed
+splits: data/processed/splits.json
+results_dir: results/formal_expr
+model: global_mean
+scheme: lolo
+model_params: {}
