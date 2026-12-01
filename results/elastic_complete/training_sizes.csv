@@ -1,0 +1,76 @@
+split,scheme,seed,fold,n_train,n_val,n_test,n_targets,n_expr_features,n_mut_features
+random_seed0_0,random,0,0,878,155,259,1000,5000,925
+random_seed0_1,random,0,1,878,155,259,1000,5000,895
+random_seed0_2,random,0,2,879,155,258,1000,5000,783
+random_seed0_3,random,0,3,879,155,258,1000,5000,911
+random_seed0_4,random,0,4,879,155,258,1000,5000,805
+lolo_seed0_Biliary_Tract,lolo,0,Biliary Tract,1068,188,36,1000,5000,1360
+lolo_seed0_Bladder-Urinary_Tract,lolo,0,Bladder/Urinary Tract,1069,189,34,1000,5000,1178
+lolo_seed0_Bone,lolo,0,Bone,1057,186,49,1000,5000,1184
+lolo_seed0_Bowel,lolo,0,Bowel,1029,182,81,1000,5000,808
+lolo_seed0_Breast,lolo,0,Breast,1043,184,65,1000,5000,1414
+lolo_seed0_CNS-Brain,lolo,0,CNS/Brain,991,175,126,1000,5000,1263
+lolo_seed0_Esophagus-Stomach,lolo,0,Esophagus/Stomach,1023,180,89,1000,5000,1136
+lolo_seed0_Head_and_Neck,lolo,0,Head and Neck,1045,184,63,1000,5000,1332
+lolo_seed0_Kidney,lolo,0,Kidney,1071,189,32,1000,5000,1285
+lolo_seed0_Liver,lolo,0,Liver,1077,190,25,1000,5000,1334
+lolo_seed0_Lung,lolo,0,Lung,994,175,123,1000,5000,1000
+lolo_seed0_Lymphoid,lolo,0,Lymphoid,1017,179,96,1000,5000,1160
+lolo_seed0_Myeloid,lolo,0,Myeloid,1062,187,43,1000,5000,1306
+lolo_seed0_Ovary-Fallopian_Tube,lolo,0,Ovary/Fallopian Tube,1048,185,59,1000,5000,1183
+lolo_seed0_Pancreas,lolo,0,Pancreas,1040,183,69,1000,5000,1245
+lolo_seed0_Peripheral_Nervous_System,lolo,0,Peripheral Nervous System,1064,188,40,1000,5000,1267
+lolo_seed0_Pleura,lolo,0,Pleura,1080,191,21,1000,5000,1257
+lolo_seed0_Skin,lolo,0,Skin,1035,183,74,1000,5000,1125
+lolo_seed0_Soft_Tissue,lolo,0,Soft Tissue,1057,186,49,1000,5000,1256
+lolo_seed0_Uterus,lolo,0,Uterus,1066,188,38,1000,5000,950
+random_seed1_0,random,1,0,878,155,259,1000,5000,892
+random_seed1_1,random,1,1,878,155,259,1000,5000,854
+random_seed1_2,random,1,2,879,155,258,1000,5000,905
+random_seed1_3,random,1,3,879,155,258,1000,5000,799
+random_seed1_4,random,1,4,879,155,258,1000,5000,768
+lolo_seed1_Biliary_Tract,lolo,1,Biliary Tract,1068,188,36,1000,5000,1329
+lolo_seed1_Bladder-Urinary_Tract,lolo,1,Bladder/Urinary Tract,1069,189,34,1000,5000,1230
+lolo_seed1_Bone,lolo,1,Bone,1057,186,49,1000,5000,1165
+lolo_seed1_Bowel,lolo,1,Bowel,1029,182,81,1000,5000,957
+lolo_seed1_Breast,lolo,1,Breast,1043,184,65,1000,5000,1332
+lolo_seed1_CNS-Brain,lolo,1,CNS/Brain,991,175,126,1000,5000,1204
+lolo_seed1_Esophagus-Stomach,lolo,1,Esophagus/Stomach,1023,180,89,1000,5000,1140
+lolo_seed1_Head_and_Neck,lolo,1,Head and Neck,1045,184,63,1000,5000,1236
+lolo_seed1_Kidney,lolo,1,Kidney,1071,189,32,1000,5000,1244
+lolo_seed1_Liver,lolo,1,Liver,1077,190,25,1000,5000,1235
+lolo_seed1_Lung,lolo,1,Lung,994,175,123,1000,5000,1148
+lolo_seed1_Lymphoid,lolo,1,Lymphoid,1017,179,96,1000,5000,1260
+lolo_seed1_Myeloid,lolo,1,Myeloid,1062,187,43,1000,5000,1276
+lolo_seed1_Ovary-Fallopian_Tube,lolo,1,Ovary/Fallopian Tube,1048,185,59,1000,5000,1284
+lolo_seed1_Pancreas,lolo,1,Pancreas,1040,183,69,1000,5000,1267
+lolo_seed1_Peripheral_Nervous_System,lolo,1,Peripheral Nervous System,1064,188,40,1000,5000,1253
+lolo_seed1_Pleura,lolo,1,Pleura,1080,191,21,1000,5000,1390
+lolo_seed1_Skin,lolo,1,Skin,1035,183,74,1000,5000,1134
+lolo_seed1_Soft_Tissue,lolo,1,Soft Tissue,1057,186,49,1000,5000,1350
+lolo_seed1_Uterus,lolo,1,Uterus,1066,188,38,1000,5000,953
+random_seed2_0,random,2,0,878,155,259,1000,5000,940
+random_seed2_1,random,2,1,878,155,259,1000,5000,978
+random_seed2_2,random,2,2,879,155,258,1000,5000,762
+random_seed2_3,random,2,3,879,155,258,1000,5000,940
+random_seed2_4,random,2,4,879,155,258,1000,5000,795
+lolo_seed2_Biliary_Tract,lolo,2,Biliary Tract,1068,188,36,1000,5000,1378
+lolo_seed2_Bladder-Urinary_Tract,lolo,2,Bladder/Urinary Tract,1069,189,34,1000,5000,1417
+lolo_seed2_Bone,lolo,2,Bone,1057,186,49,1000,5000,1212
+lolo_seed2_Bowel,lolo,2,Bowel,1029,182,81,1000,5000,940
+lolo_seed2_Breast,lolo,2,Breast,1043,184,65,1000,5000,1360
+lolo_seed2_CNS-Brain,lolo,2,CNS/Brain,991,175,126,1000,5000,1267
+lolo_seed2_Esophagus-Stomach,lolo,2,Esophagus/Stomach,1023,180,89,1000,5000,1216
+lolo_seed2_Head_and_Neck,lolo,2,Head and Neck,1045,184,63,1000,5000,1291
+lolo_seed2_Kidney,lolo,2,Kidney,1071,189,32,1000,5000,1245
+lolo_seed2_Liver,lolo,2,Liver,1077,190,25,1000,5000,1204
+lolo_seed2_Lung,lolo,2,Lung,994,175,123,1000,5000,1075
+lolo_seed2_Lymphoid,lolo,2,Lymphoid,1017,179,96,1000,5000,1209
+lolo_seed2_Myeloid,lolo,2,Myeloid,1062,187,43,1000,5000,1375
+lolo_seed2_Ovary-Fallopian_Tube,lolo,2,Ovary/Fallopian Tube,1048,185,59,1000,5000,1158
+lolo_seed2_Pancreas,lolo,2,Pancreas,1040,183,69,1000,5000,1321
+lolo_seed2_Peripheral_Nervous_System,lolo,2,Peripheral Nervous System,1064,188,40,1000,5000,1278
+lolo_seed2_Pleura,lolo,2,Pleura,1080,191,21,1000,5000,1418
+lolo_seed2_Skin,lolo,2,Skin,1035,183,74,1000,5000,1043
+lolo_seed2_Soft_Tissue,lolo,2,Soft Tissue,1057,186,49,1000,5000,1143
+lolo_seed2_Uterus,lolo,2,Uterus,1066,188,38,1000,5000,975

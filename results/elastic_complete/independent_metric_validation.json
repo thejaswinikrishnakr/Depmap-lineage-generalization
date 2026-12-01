@@ -1,0 +1,8 @@
+{
+  "paired_gene_rows": 119622,
+  "mse_checks": 239244,
+  "defined_pearson_checks": 233572,
+  "max_absolute_mse_difference": 4.440892098500626e-16,
+  "max_absolute_pearson_difference": 6.661338147750939e-16,
+  "method": "Direct NumPy mean squared error and corrcoef on exact raw-prediction intersections; production metric functions not imported."
+}

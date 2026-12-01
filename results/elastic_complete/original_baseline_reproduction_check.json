@@ -1,0 +1,21 @@
+{
+  "global_mean": {
+    "current_rows": 21620,
+    "original_rows": 21620,
+    "shared_rows": 21620,
+    "identical_gene_population": true,
+    "identical_n_test": true,
+    "max_absolute_mse_difference": 2.220446049250313e-16,
+    "all_baseline_correlations_undefined": true
+  },
+  "lineage_mean": {
+    "current_rows": 21620,
+    "original_rows": 21620,
+    "shared_rows": 21620,
+    "identical_gene_population": true,
+    "identical_n_test": true,
+    "max_absolute_mse_difference": 2.220446049250313e-16,
+    "all_baseline_correlations_undefined": true
+  },
+  "scope": "Original teammate CSV vs independently rerun Random seed 0 baseline metrics; these are real data."
+}
