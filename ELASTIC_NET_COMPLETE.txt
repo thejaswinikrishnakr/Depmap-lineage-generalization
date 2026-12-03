@@ -1,0 +1,88 @@
+Elastic Net: full experiment
+
+This experiment compares Random CV and leave-one-lineage-out (LOLO) prediction
+with expression-only and expression + damaging-mutation features.
+
+Setup
+- DepMap Public 26Q3: 1,292 aligned cell lines and 20 eligible lineages.
+- Seeds 0, 1, 2; five Random folds and twenty LOLO folds per seed (75 splits).
+- 5,000 expression features and 1,000 target genes selected per training fold.
+- Global Mean under both schemes; Lineage Mean under Random CV.
+
+Preprocessing
+Fit preprocessing on the training partition. Select expressed genes with mean
+log2(TPM+1) >= 1, then retain the 5,000 highest-variance genes. Impute expression
+with training medians and standardize with training means and standard deviations.
+Mutation features are binary and require at least 10 mutated training lines.
+
+Targets require >=90% observed labels. Exclude genes with effect < -0.5 in more
+than 90% of observed training lines, then select the 1,000 most variable targets.
+Both feature sets share the same splits, expression transformations and targets.
+Missing dependency labels are masked during fitting and evaluation.
+
+Model
+Fit one Elastic Net per target and select parameters by observed validation MSE:
+  alpha = [1, 0.1, 0.01, 0.001]
+  l1_ratio = [0.1, 0.5, 0.9]
+Keep the training-only fit after selection. Ties prefer larger alpha, then smaller
+l1_ratio. The full grid adds alpha=1 to the earlier pilot grid.
+
+The CUDA solver batches independent fits with an unpenalized intercept:
+  ||y-Xw-b||^2 / (2*n_observed) + alpha*l1_ratio*||w||_1
+  + alpha*(1-l1_ratio)*||w||_2^2 / 2
+It uses FP32 updates and FP64 convergence checks, with at most 20,000 iterations.
+Accepted fits require a dual gap <= 1e-4 times the observed training variance.
+Validation checks reconstruct predictions and compare selected fits with sklearn.
+
+Run
+Use Python 3.12 and a CUDA GPU with a CuPy-compatible CUDA 12 installation.
+Install the pinned packages in requirements-elastic-complete.txt. Prepare these
+files in data/processed: expression.parquet, crispr.parquet, mutation.parquet,
+samples.parquet and splits.json.
+
+From the repository root:
+  python -m src.run_elastic_complete --output results/elastic_complete
+  python -m src.validate_elastic_complete results/elastic_complete
+  python -m src.compare_elastic_complete results/elastic_complete
+  python -m src.validate_elastic_metrics results/elastic_complete
+  python -m src.report_elastic_complete results/elastic_complete
+  pytest tests/
+
+Add --limit-splits 1 for a first-fold check. Rerun without it to finish the sweep.
+Completed checkpoints are reused when data, source, environment and settings match.
+Use a new output directory after changing any of these. The exported YAML files
+record the configuration; run the full experiment with the commands above.
+On Windows, ELASTIC_CUDA_WHEELS can point to an isolated NVIDIA package directory.
+
+Analysis and outputs
+Match observed (seed, ModelID, gene) entries for Random/LOLO comparisons. Calculate
+metrics per gene within lineage, average genes, then give each lineage equal weight.
+Pearson uses genes with defined correlations in both settings; MSE uses all matched
+genes. Baselines are compared by MSE. Report mean and SD across the three seeds.
+The sensitivity analysis requires at least 20 paired observations per gene.
+
+Start with RESULTS_zh.txt and figures/. The main tables are:
+- paired_scheme_*: Random versus LOLO.
+- paired_feature_*: expression versus expression + mutation.
+- baseline_*: Elastic Net versus mean baselines.
+- paired_coverage.csv: retained samples and targets.
+- top_transferable_* and top_degraded_*: exploratory gene rankings.
+- biomarker_*: KRAS/BRAF coverage and prediction results.
+
+experiment_manifest.json records the configuration, versions and input hashes.
+The validation JSON files record the numerical and metric checks.
+
+Interpretation
+Seed SD describes split variation on the same dataset. Random and LOLO also have
+different training sizes. The mutation input contains damaging variants; it does
+not cover all activating hotspots. KRAS has one positive line and therefore fails
+the mutation-feature filter; BRAF has 14. Gene rankings and KRAS/BRAF cases are
+exploratory results.
+
+See ELASTIC_NET_HANDOVER.txt for the MLP comparison setup. The earlier 500-feature,
+50-target experiment is documented in FORMAL_EXPERIMENT.txt.
+
+References
+DepMap Public 26Q3: https://depmap.org/portal/data_page/?tab=allData
+ElasticNet: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html
+Mutation categories: https://storage.googleapis.com/shared-portal-files/Tools/24Q4_Mutation_Pipeline_Documentation.pdf

@@ -1,0 +1,16 @@
+{
+  "n_splits": 75,
+  "n_elastic_target_models": 150000,
+  "n_candidate_fits": 1800000,
+  "n_discarded_nonconverged": 0,
+  "max_selected_gap_ratio": 0.9999825472673192,
+  "n_seeds": 3,
+  "n_lineages": 20,
+  "n_scheme_gene_rows": 119622,
+  "n_feature_gene_rows": 125120,
+  "n_baseline_gene_rows": 380480,
+  "n_four_way_gene_rows": 59811,
+  "baseline_pearson": "undefined; MSE used",
+  "uncertainty": "3-seed SD describes split variation; not a confidence interval or independent biological replication",
+  "rankings": "exploratory; >=20 paired observations, all 3 seeds, >=5 lineages for displayed top lists"
+}

@@ -1,0 +1,30 @@
+OncotreeLineage,n_lines,lolo_eligible
+CNS/Brain,126,True
+Lung,123,True
+Lymphoid,96,True
+Esophagus/Stomach,89,True
+Bowel,81,True
+Skin,74,True
+Pancreas,69,True
+Breast,65,True
+Head and Neck,63,True
+Ovary/Fallopian Tube,59,True
+Bone,49,True
+Soft Tissue,49,True
+Myeloid,43,True
+Peripheral Nervous System,40,True
+Uterus,38,True
+Biliary Tract,36,True
+Bladder/Urinary Tract,34,True
+Kidney,32,True
+Liver,25,True
+Pleura,21,True
+Prostate,19,False
+Cervix,18,False
+Eye,15,False
+Thyroid,11,False
+Ampulla of Vater,9,False
+Testis,4,False
+Vulva/Vagina,2,False
+Fibroblast,1,False
+Adrenal Gland,1,False
