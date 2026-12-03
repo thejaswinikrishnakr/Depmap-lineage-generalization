@@ -2,8 +2,24 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 from sklearn.linear_model import ElasticNet
-pytest.importorskip('cupy')
 from src import run_elastic_complete as full
+
+
+def _gpu_available():
+    try:
+        import cupy
+        return cupy.cuda.runtime.getDeviceCount() > 0
+    except Exception:
+        return False
+
+
+@pytest.fixture(autouse=True, params=['cpu', 'gpu'])
+def backend(request, monkeypatch):
+    """Run every test with the NumPy backend, and with CuPy when a CUDA GPU is usable."""
+    if request.param == 'gpu' and not _gpu_available():
+        pytest.skip('no usable CUDA GPU')
+    monkeypatch.setenv('ELASTIC_BACKEND', request.param)
+    return request.param
 
 
 def test_candidate_selection_and_resume_use_only_validation(tmp_path,monkeypatch):

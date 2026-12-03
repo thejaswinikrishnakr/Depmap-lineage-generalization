@@ -1,0 +1,21 @@
+# MLP, full comparison with Elastic Net (ELASTIC_NET_HANDOVER.txt): same splits.json, the
+# default PreprocessConfig (5,000 expression features, 1,000 targets, fitted on split.train),
+# seeds 0-2, all 20 eligible lineages. Predictions go to
+#   results/mlp_complete/predictions/mlp_expr+mut_random_seed{s}_complete.parquet
+model: mlp
+features: expr+mut
+scheme: random
+seeds: [0, 1, 2]
+preprocess: {}
+eval_lineages: null
+tag: complete
+results_dir: results/mlp_complete
+model_params:
+  batch_size: 128
+  max_epochs: 300
+  patience: 20
+  grid:
+    hidden: [[512], [1024, 256]]
+    dropout: [0.2, 0.5]
+    weight_decay: [0.0001, 0.001]
+    lr: [0.0001, 0.001]   # 1e-3 alone collapses [1024, 256] (dead ReLUs); see src/models/mlp.py

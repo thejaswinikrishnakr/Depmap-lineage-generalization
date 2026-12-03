@@ -1,0 +1,37 @@
+{
+  "en_manifest": "results/elastic_net/experiment_manifest.json",
+  "input_sha256": "match",
+  "processed": "data/processed",
+  "lineages": [
+    "Biliary Tract",
+    "Bladder/Urinary Tract",
+    "Bone",
+    "Bowel",
+    "Breast",
+    "CNS/Brain",
+    "Esophagus/Stomach",
+    "Head and Neck",
+    "Kidney",
+    "Liver",
+    "Lung",
+    "Lymphoid",
+    "Myeloid",
+    "Ovary/Fallopian Tube",
+    "Pancreas",
+    "Peripheral Nervous System",
+    "Pleura",
+    "Skin",
+    "Soft Tissue",
+    "Uterus"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_lineages": 20,
+  "difference_convention": "LOLO - Random; expr+mut - expr; MLP - Elastic Net",
+  "pearson_population": "genes with r defined in both compared settings",
+  "mse_population": "all paired genes",
+  "uncertainty": "3-seed SD describes split variation, not a confidence interval"
+}

@@ -3,8 +3,24 @@ import numpy as np
 import pytest
 from sklearn.linear_model import ElasticNet
 
-pytest.importorskip('cupy')
-from src.models.elastic_gpu import GPUProblem
+from src.models.elastic_gpu import GPUProblem, backend_name
+
+
+def _gpu_available():
+    try:
+        import cupy
+        return cupy.cuda.runtime.getDeviceCount() > 0
+    except Exception:
+        return False
+
+
+@pytest.fixture(autouse=True, params=['cpu', 'gpu'])
+def backend(request, monkeypatch):
+    """Run every test with the NumPy backend, and with CuPy when a CUDA GPU is usable."""
+    if request.param == 'gpu' and not _gpu_available():
+        pytest.skip('no usable CUDA GPU')
+    monkeypatch.setenv('ELASTIC_BACKEND', request.param)
+    return request.param
 
 
 @pytest.mark.parametrize('alpha,ratio',[(.001,.1),(.01,.5),(.1,.9),(1,.5)])
@@ -58,3 +74,20 @@ def test_nonconvergence_flagged_not_silently_accepted():
     r=p.solve(.001,.1,tol=1e-10,max_iter=1)
     assert not r['converged'].any()
     p.close()
+
+
+def test_backend_selection(backend):
+    assert backend_name() == ('numpy' if backend == 'cpu' else 'cupy')
+    rng = np.random.default_rng(0)
+    p = GPUProblem(rng.normal(size=(20, 4)).astype(np.float32),
+                   rng.normal(size=(20, 2)).astype(np.float32), np.ones((20, 2), bool))
+    assert p.backend == backend_name()
+    p.close()
+
+
+def test_gpu_backend_fails_loudly_without_gpu(monkeypatch):
+    if _gpu_available():
+        pytest.skip('a CUDA GPU is available here')
+    monkeypatch.setenv('ELASTIC_BACKEND', 'gpu')
+    with pytest.raises(RuntimeError, match='unusable'):
+        backend_name()
