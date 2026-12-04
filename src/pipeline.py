@@ -191,6 +191,21 @@ def check_raw(paths: Paths, steps: list[Step]) -> None:
                  "Download DepMap Public 26Q3 in a browser (README.md, 'Data').")
 
 
+REQUIRED = ["numpy", "pandas", "scipy", "sklearn", "pyarrow", "yaml", "torch", "pytest"]
+
+
+def check_python() -> None:
+    """Stop before anything runs if this Python lacks the project packages. Every step and
+    Slurm job runs with this same interpreter, so a wrong one would fail later, step by step."""
+    import importlib.util
+    missing = [m for m in REQUIRED if importlib.util.find_spec(m) is None]
+    if missing:
+        sys.exit(f"this Python ({sys.executable}) lacks: {', '.join(missing)}.\n"
+                 "Activate the project environment first (conda activate depmap, or the path you "
+                 "created it at), check that `which python` points into it, and rerun; or call that "
+                 "environment's python directly, e.g. /path/to/env/bin/python -m src.pipeline ...")
+
+
 def gpu_note() -> str:
     try:
         import torch
@@ -317,8 +332,11 @@ def main(argv=None) -> None:
     elif args.cmd == "_mlp":
         run_mlp_config(args.config, paths)
     elif args.cmd == "check":
+        check_python()
         quick_check(paths)
     else:
+        if args.cmd == "run":
+            check_python()
         steps = plan(paths, args)
         print("pipeline status:")
         print_status(steps)

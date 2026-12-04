@@ -30,15 +30,19 @@ lineages with equal weight; mean ± SD over the 3 seeds.
 | Lineage mean | – | – | n/a | 0.1042 | n/a |
 | Elastic Net | expr | 0.196 ± 0.002 | 0.215 ± 0.001 | 0.0980 | 0.1014 |
 | Elastic Net | expr+mut | 0.196 ± 0.002 | 0.215 ± 0.001 | 0.0980 | 0.1014 |
-| MLP | expr | 0.190 ± 0.002 | 0.185 ± 0.003 | 0.0994 | 0.1040 |
-| MLP | expr+mut | 0.193 ± 0.001 | 0.189 ± 0.002 | 0.0990 | 0.1035 |
+| MLP | expr | 0.190 ± 0.001 | 0.185 ± 0.001 | 0.0994 | 0.1039 |
+| MLP | expr+mut | 0.192 ± 0.001 | 0.189 ± 0.002 | 0.0991 | 0.1035 |
 
 - Both models beat the mean baselines on MSE under both schemes.
 - MSE rises under LOLO for every model: an unseen lineage's baseline dependency level is not learned.
 - Within-lineage r holds up under LOLO for Elastic Net (+0.019) but drops slightly for the MLP
-  (−0.003 to −0.005). Compared directly on identical pairs, MLP and Elastic Net are tied under
-  Random CV (r 0.190 each) and the MLP is lower under LOLO (−0.022 to −0.026).
-- Damaging mutations add little (Δr ≤ +0.004).
+  (−0.003 to −0.004). Compared directly on identical pairs, MLP and Elastic Net are tied under
+  Random CV (r 0.190 each) and the MLP is lower under LOLO (−0.022 to −0.025).
+- Damaging mutations add little (Δr ≤ +0.003).
+
+Reruns on the same GPU type reproduce these numbers exactly. On other GPU types (or CPU) the
+MLP's training path differs slightly in floating point: seed-level means agree within ~0.002 r,
+single lineages within a few hundredths; Elastic Net agrees within ~1e-4.
 
 Each comparison is computed on the observations both sides share, so the same model can show
 slightly different values in different tables; every table reports its coverage. Full tables:
@@ -141,7 +145,7 @@ same command again: finished steps are skipped and model steps resume.
 Example (Georgia Tech PACE ICE, whose GPU partition also contains AMD GPUs):
 `--cpu-partition ice-cpu --gpu-partition ice-gpu --gpu-args "--gres=gpu:1 -C nvidia-gpu"`.
 
-### Running steps by hand
+### Running steps individually
 ```bash
 python -m src.data --raw data/raw --out data/processed           # preprocess
 python -m src.splits                                              # splits.json
@@ -156,6 +160,10 @@ Any config in `configs/` runs with `python -m src.run_experiment CONFIG`; `--n-t
 `--task-id i` run it one split at a time, `--aggregate` combines the splits.
 
 ### Troubleshooting
+- **"this Python ... lacks: ..."** The launcher was started with a Python outside the project
+  environment (every step and Slurm job reuses it). Check `which python`; on clusters,
+  `conda activate` may need a `module load` of the cluster's conda first. Calling the
+  environment's interpreter directly always works: `<env>/bin/python -m src.pipeline ...`.
 - **GPU not used.** `python -c "from src.models.elastic_gpu import backend_name; print(backend_name())"`
   prints `cupy` when Elastic Net can use the GPU, and the pipeline prints the GPU it found.
   The check runs a real CUDA computation, so a non-NVIDIA GPU or a too-old driver falls back to
