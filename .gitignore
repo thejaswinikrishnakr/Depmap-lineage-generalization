@@ -45,3 +45,15 @@ notebooks/scratch*
 # debug-config outputs
 results/*_debug.csv
 results/summary/*_debug_*.csv
+
+# --- Pipeline outputs: commit only small summaries; regenerate the rest with src.pipeline ---
+# step logs (python -m src.pipeline)
+logs/
+# per-split and pooled predictions, including parts/*.json
+**/predictions/
+# full Elastic Net run (~6.7 GB, mostly checkpoints); reference summaries: results/elastic_complete/
+results/elastic_net/
+# per-gene metrics per MLP run (~2 MB each)
+results/mlp_complete/*_seed*_complete.csv
+# per-gene paired detail tables (20-45 MB each)
+results/**/*_genes.csv

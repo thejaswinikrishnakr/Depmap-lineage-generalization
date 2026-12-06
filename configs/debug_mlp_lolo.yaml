@@ -1,0 +1,12 @@
+# Debug: quick end-to-end MLP check (seed 0, 2 lineages, 500 features, 50 targets, tiny grid)
+model: mlp
+features: expr+mut
+scheme: lolo
+seeds: [0]
+preprocess: {n_features: 500, n_targets: 50}
+eval_lineages: [Bowel, Skin]
+tag: debug
+model_params:
+  max_epochs: 50
+  patience: 5
+  grid: {hidden: [[256]], dropout: [0.2], weight_decay: [0.0001], lr: [0.001]}

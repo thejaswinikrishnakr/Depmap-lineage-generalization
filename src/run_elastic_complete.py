@@ -15,7 +15,7 @@ import yaml
 from src import evaluate as ev
 from src.data import REPO, load_processed
 from src.models.baselines import GlobalMean, LineageMean
-from src.models.elastic_gpu import GPUProblem
+from src.models.elastic_gpu import GPUProblem, backend_name
 from src.preprocess import Preprocessor, PreprocessConfig
 from src.run_formal import atomic_json, sha256, split_key
 from src.run_elastic_net_pilot import validate_splits
@@ -25,6 +25,13 @@ from src.splits import load_splits, lolo_lineages
 PARAMS = dict(alphas=[1.0,.1,.01,.001], l1_ratios=[.1,.5,.9], tol=1e-4,
               max_iter=20000, check_every=100)
 MODES = {'expr':False,'expr_mut':True}
+
+
+def package_version(name):
+    try:
+        return importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return 'not installed'
 
 
 def atomic_npz(path, **arrays):
@@ -162,7 +169,8 @@ def run(args):
                   solver='batched independent Elastic Net; FP32 updates / FP64 dual-gap certificate',
                   model_params=PARAMS,processed=str(processed),splits=str(split_path),
                   python=platform.python_version(),
-                  packages={p:importlib.metadata.version(p) for p in ['numpy','pandas','scipy','scikit-learn','pyarrow','cupy-cuda12x']},
+                  packages={p:package_version(p) for p in ['numpy','pandas','scipy','scikit-learn','pyarrow','cupy-cuda12x']},
+                  backend=backend_name(),
                   input_sha256={str(p):sha256(p) for p in [split_path,*[processed/f'{n}.parquet' for n in ['crispr','expression','mutation','samples']]]},
                   training_source_sha256={s:sha256(REPO/'src'/s) for s in sources})
     fingerprint=hashlib.sha256(json.dumps(protocol,sort_keys=True).encode()).hexdigest()

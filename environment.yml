@@ -1,8 +1,10 @@
-# Conda environment for the DepMap lineage-generalization project.
-#   module load anaconda3
-#   conda env create -f environment.yml -p ~/scratch/conda-envs/depmap
-#   conda activate ~/scratch/conda-envs/depmap
-#
+# Conda environment for the DepMap lineage-generalization project (Linux, any server).
+#   conda env create -f environment.yml          # creates the env "depmap"
+#   conda activate depmap
+# Without conda, use requirements.txt with Python 3.11 (see README.md).
+# One env serves every step. torch's CUDA 12 wheels also run on CPU-only machines, and their
+# pip-installed CUDA libraries are what CuPy (Elastic Net on GPU) uses; no system CUDA toolkit
+# is needed. Without a usable NVIDIA GPU, both models fall back to CPU automatically.
 
 name: depmap
 channels:
@@ -26,3 +28,4 @@ dependencies:
   - pip:
       - --extra-index-url https://download.pytorch.org/whl/cu121
       - torch==2.3.1
+      - cupy-cuda12x==13.6.0
