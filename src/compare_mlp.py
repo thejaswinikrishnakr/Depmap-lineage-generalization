@@ -1,4 +1,4 @@
-"""MLP analysis and MLP versus Elastic Net comparison (ELASTIC_NET_HANDOVER.txt).
+"""MLP analysis and MLP versus Elastic Net comparison (docs/elastic_net.md).
 
 Inputs
   --en    Elastic Net output directory from src.run_elastic_complete. Uses
@@ -14,7 +14,7 @@ Comparisons (all paired on identical observed (seed, ModelID, gene) keys):
   model_*         Elastic Net versus MLP, same scheme and features; Pearson and MSE
   mlp_baseline_*  MLP versus mean baselines, MSE only
   sensitivity_*_min20_*  the same, restricted to genes with >= 20 paired observations
-  combined_table.csv     one row per model/features, the handover's suggested results table
+  combined_table.csv     results summary, one row per model/features
 Metrics are computed per gene within lineage, averaged over genes, then lineages equally per
 seed; summaries give mean, SD and count over seeds. Differences are right minus left
 (LOLO - Random, expr+mut - expr, MLP - Elastic Net).
@@ -211,7 +211,7 @@ def _mean_sd(seeds: pd.DataFrame, col: str, mask=None) -> str:
 
 def combined_table(en_dir: Path, mlp_scheme: pd.DataFrame, mlp_feature: pd.DataFrame,
                    mlp_base: pd.DataFrame) -> pd.DataFrame:
-    """Handover's suggested table: rows per model/features, mean ± SD across seeds.
+    """Results table: rows per model/features, mean ± SD across seeds.
     Elastic Net rows come from its committed seed tables, if present in --en."""
     rows = []
     def scheme_rows(model, sch, fea):

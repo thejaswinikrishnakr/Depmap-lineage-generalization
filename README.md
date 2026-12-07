@@ -47,8 +47,9 @@ single lineages within a few hundredths; Elastic Net agrees within ~1e-4.
 Each comparison is computed on the observations both sides share, so the same model can show
 slightly different values in different tables; every table reports its coverage. Full tables:
 `results/mlp_complete/compare/` (`combined_table.csv`, `model_summary.csv` = MLP vs Elastic Net)
-and `results/elastic_complete/` (Elastic Net, with figures). Method details: `ELASTIC_NET_COMPLETE.txt`,
-`ELASTIC_NET_HANDOVER.txt` and the docstrings of `src/models/mlp.py` and `src/compare_mlp.py`.
+and [Elastic Net reference results](results/elastic_complete/README.md) (with figures).
+Method details: [Elastic Net methods and reproduction](docs/elastic_net.md),
+and the docstrings of `src/models/mlp.py` and `src/compare_mlp.py`.
 
 ## Repository layout
 ```
@@ -63,6 +64,7 @@ src/
   compare_*.py, validate_*.py, report_elastic_complete.py   # paired analysis, checks, figures
   compare_mlp.py             # MLP vs Elastic Net vs baselines; final combined table
 configs/                     # one YAML per model x features x scheme (mlp_*, debug_*, ...)
+docs/                        # experiment methods and reproduction details
 tests/                       # pytest, incl. leakage tests (test_splits.py, test_preprocess.py)
 slurm/                       # optional PACE ICE examples from development (not needed)
 results/

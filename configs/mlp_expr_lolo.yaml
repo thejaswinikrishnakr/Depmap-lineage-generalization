@@ -1,4 +1,4 @@
-# MLP, full comparison with Elastic Net (ELASTIC_NET_HANDOVER.txt): same splits.json, the
+# MLP, full comparison with Elastic Net (docs/elastic_net.md): same splits.json, the
 # default PreprocessConfig (5,000 expression features, 1,000 targets, fitted on split.train),
 # seeds 0-2, all 20 eligible lineages. Predictions go to
 #   results/mlp_complete/predictions/mlp_expr_lolo_seed{s}_complete.parquet
